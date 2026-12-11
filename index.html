@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gestor Universal de Procedimientos de Trabajo — Exportar a Excel</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEi0lEQVR4nO3cz5EUNxjGYa2LKgcBcbAhuAjBBzYUHwiFJBwDeZAEJ3ywpzwe75/unu7Wp1fPc+WASvr1t2KZnof3Hz//bBDil94LgD0JmiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiivOu9gLP9+PKp9xJO9+sff/ZewmkeZvkagxlDvjVD2FNcOcT8txn2IT7oGQ5xjfT9iA46/fC2St6X6KCZT2zQyVNoD6n7Exs0cxI0UQRNFEETRdBEGfqzHN+/fe29hLH99vuLf/Th8enEhexnuM9yiPh8I8U9TNBC7m+EsIe4Q4u5hhHOofSEHmEDZ1V1Wped0GKurer5lA0atigZdNWnn/+qeE7l7tBrN2nJXS71k2VbLHkN64gzOEvJCb3Eh8enxRs5w7t0SyzdhzV7W02pCb1kMty70TNO63sf6DPOZS9D/9f3FqZ1tqGuHFWmwGxG2vcyQVf8FzPLVTm/MkG/ZaQpkWiU/R8maFhC0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEEHmvHLdC4EHeYS86xRCzrIbcQ/vnyaLmxBh3gt3JmiFvQkZola0AGWxjpD1IIe3NpI0+/Vgh7YPWGmRi3oQd0bZOr3ZAt6QGJ+maAHI+bXCXogqffePQl6IunTuTVBD8NVYxlBD0DMywm6ODGvI+jCxLyeoIsS8zaCLkjM2wm6GL9rvo+gw8w8nVsTdCmuGvcTdBFi3sf0QVe4s4p5P1MHXeGVfzHva9qgn3vlv/ca1hLz/00Z9EshnRm1mI8xXdBvhVThTs12UwVd5XV/0/k40wS95XX/Cuu4JebXTRH01oj2jlrMx4sP+t6I9opazOeID3qPEHo/FGJeLj7o1vpGLeZzTRF0a32i9ivA800TdGs1rh9rmM7rTRV0a+dF7arRx3RBt3Z81GLuZ8qgWzsuajH3NW3Qre0ftZj7mzro1vaLWsw1TB90a/1j6v33JxH0P0SVQdBXekTtQdqXoG+cGZiY9yfoZ5wRmpiPIegXHBmcmI8j6FccEZ6YjyXoN+wZoJiPJ+gF9ghRzOcQ9EKCHIOgV9gatYfhPIJeaW2cYj6XoDdYGqmYz/eu9wJGdYn1uU/ZCbkfQd9JvLW4chBF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZRhgv7+7WvvJUxtlP0vE/SHx6feS+AOVc6vTNBLjDIl0oy070MFDW95eP/x88/ei7i2dBpU+RGXbMSzGPat78tmV9rMFCNdMW6Vm9Ctjb2hs6k2UEreoattEs+reE4lg4atygZd8ennX1XPp+Qd+pY7dR1VQ74oO6GvVd/EWYxwDkNM6Gum9flGCPliuKCvifs4I0V8beig4dYQd2hYStBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNlL8AkppbI4s6Ot0AAAAASUVORK5CYII=" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEi0lEQVR4nO3cz5EUNxjGYa2LKgcBcbAhuAjBBzYUHwiFJBwDeZAEJ3ywpzwe75/unu7Wp1fPc+WASvr1t2KZnof3Hz//bBDil94LgD0JmiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiivOu9gLP9+PKp9xJO9+sff/ZewmkeZvkagxlDvjVD2FNcOcT8txn2IT7oGQ5xjfT9iA46/fC2St6X6KCZT2zQyVNoD6n7Exs0cxI0UQRNFEETRdBEGfqzHN+/fe29hLH99vuLf/Th8enEhexnuM9yiPh8I8U9TNBC7m+EsIe4Q4u5hhHOofSEHmEDZ1V1Wped0GKurer5lA0atigZdNWnn/+qeE7l7tBrN2nJXS71k2VbLHkN64gzOEvJCb3Eh8enxRs5w7t0SyzdhzV7W02pCb1kMty70TNO63sf6DPOZS9D/9f3FqZ1tqGuHFWmwGxG2vcyQVf8FzPLVTm/MkG/ZaQpkWiU/R8maFhC0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEEHmvHLdC4EHeYS86xRCzrIbcQ/vnyaLmxBh3gt3JmiFvQkZola0AGWxjpD1IIe3NpI0+/Vgh7YPWGmRi3oQd0bZOr3ZAt6QGJ+maAHI+bXCXogqffePQl6IunTuTVBD8NVYxlBD0DMywm6ODGvI+jCxLyeoIsS8zaCLkjM2wm6GL9rvo+gw8w8nVsTdCmuGvcTdBFi3sf0QVe4s4p5P1MHXeGVfzHva9qgn3vlv/ca1hLz/00Z9EshnRm1mI8xXdBvhVThTs12UwVd5XV/0/k40wS95XX/Cuu4JebXTRH01oj2jlrMx4sP+t6I9opazOeID3qPEHo/FGJeLj7o1vpGLeZzTRF0a32i9ivA800TdGs1rh9rmM7rTRV0a+dF7arRx3RBt3Z81GLuZ8qgWzsuajH3NW3Qre0ftZj7mzro1vaLWsw1TB90a/1j6v33JxH0P0SVQdBXekTtQdqXoG+cGZiY9yfoZ5wRmpiPIegXHBmcmI8j6FccEZ6YjyXoN+wZoJiPJ+gF9ghRzOcQ9EKCHIOgV9gatYfhPIJeaW2cYj6XoDdYGqmYz/eu9wJGdYn1uU/ZCbkfQd9JvLW4chBF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZRhgv7+7WvvJUxtlP0vE/SHx6feS+AOVc6vTNBLjDIl0oy070MFDW95eP/x88/ei7i2dBpU+RGXbMSzGPat78tmV9rMFCNdMW6Vm9Ctjb2hs6k2UEreoattEs+reE4lg4atygZd8ennX1XPp+Qd+pY7dR1VQ74oO6GvVd/EWYxwDkNM6Gum9flGCPliuKCvifs4I0V8beig4dYQd2hYStBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNlL8AkppbI4s6Ot0AAAAASUVORK5CYII=" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      header, nav, #btnExportExcel, #btnOpenAddStep, #btnOpenAddChk, #btnAddGeneralPhoto, #btnPrintPhotos, .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      #view-fotos { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-10">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#1B365D] text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="shrink-0 w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center shadow-inner">
+          <svg class="w-6 h-6 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="m9 14 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="headerTypeBadge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+            Todo tipo de trabajo
+          </span>
+          <span id="headerProgressBadge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-white/15 text-white">
+            0% avance
+          </span>
+        </div>
+        <h1 id="headerTitle" class="text-sm sm:text-base font-bold truncate mt-1">
+          Traslado de Muebles y Tomacorrientes
+        </h1>
+        </div>
+      </div>
+      <button
+        id="btnExportExcel"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow transition"
+      >
+        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+        <span>Exportar Excel</span>
+      </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-900/40">
+      <div id="topProgressBar" class="h-full bg-teal-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Desktop / Tablet Tab Bar -->
+  <div class="hidden md:block bg-white border-b border-slate-200 sticky top-[68px] z-20">
+    <div class="max-w-4xl mx-auto px-4 flex items-center justify-between">
+      <nav class="flex gap-2 py-2" aria-label="Secciones">
+        <button type="button" data-tab="procedimiento" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
+          Procedimiento
+        </button>
+        <button type="button" data-tab="checklist" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
+          Checklist de Entrega
+        </button>
+        <button type="button" data-tab="fotos" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
+          Fotos
+        </button>
+        <button type="button" data-tab="datos" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
+          Datos y Cierre
+        </button>
+      </nav>
+      <div class="text-xs text-slate-500 font-medium" id="desktopStatsText">0 / 13 completadas</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-3 gap-2 sm:gap-3">
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm text-center">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Pasos</p>
+        <p id="kpiSteps" class="text-lg sm:text-xl font-bold text-[#1B365D] mt-0.5">0 / 13</p>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm text-center">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Checklist</p>
+        <p id="kpiChecklist" class="text-lg sm:text-xl font-bold text-teal-700 mt-0.5">0 / 10</p>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm text-center">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Avance</p>
+        <p id="kpiPercent" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">0%</p>
+      </div>
+    </section>
+
+    <!-- VIEW 1: PROCEDIMIENTO -->
+    <section id="view-procedimiento" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="phaseFilterBar">
+          <!-- Populated dynamically -->
+        </div>
+        <button
+          id="btnOpenAddStep"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-[#1B365D] hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-sm active:scale-95 transition"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Agregar Paso</span>
+        </button>
+      </div>
+
+      <div id="stepsList" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHECKLIST -->
+    <section id="view-checklist" class="hidden space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="chkFilterBar">
+          <!-- Populated dynamically -->
+        </div>
+        <button
+          id="btnOpenAddChk"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-sm active:scale-95 transition"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Agregar Ítem</span>
+        </button>
+      </div>
+
+      <div id="checklistList" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW: REGISTRO FOTOGRÁFICO -->
+    <section id="view-fotos" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-[#1B365D]">Registro Fotográfico</h2>
+          <p class="text-xs text-slate-500">Agrega fotos generales (Antes / Durante / Después) o adjúntalas directo en cada paso o checklist.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 bg-[#1B365D] hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm active:scale-95 transition">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Tomar / Subir Foto</span>
+            <input id="inputGeneralPhoto" type="file" accept="image/*" capture="environment" multiple class="hidden" />
+          </label>
+          <button id="btnPrintPhotos" type="button" class="inline-flex items-center gap-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>PDF / Imprimir</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="photosGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: DATOS Y CIERRE -->
+    <section id="view-datos" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[#1B365D]">Plantilla según Tipo de Trabajo</h2>
+            <p class="text-xs text-slate-500">Carga una estructura base o inicia desde cero para cualquier actividad.</p>
+          </div>
+          <i data-lucide="layers" class="w-5 h-5 text-teal-600 shrink-0"></i>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="presetSelect" class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#1B365D]">
+            <option value="general">Procedimiento General (Cualquier Trabajo)</option>
+            <option value="traslado">Traslado Temporal de Oficinas (P2 → P6)</option>
+            <option value="mantenimiento">Mantenimiento / Obra Ligera</option>
+            <option value="electrico">Instalación Eléctrica / TI</option>
+            <option value="blanco">Plantilla en Blanco (Desde Cero)</option>
+          </select>
+          <button id="btnApplyPreset" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition active:scale-95">
+            Cargar Plantilla
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-bold text-[#1B365D]">Datos Generales del Trabajo</h2>
+            <p class="text-xs text-slate-500">Se incluyen en la hoja Resumen al exportar a Excel.</p>
+          </div>
+          <i data-lucide="clipboard-list" class="w-5 h-5 text-slate-400"></i>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaTitulo">Nombre del Procedimiento</label>
+            <input id="metaTitulo" type="text" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaAreas">Tipo de Trabajo / Especialidad</label>
+            <input id="metaAreas" type="text" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaOrigen">Área / Cliente Solicitante</label>
+            <input id="metaOrigen" type="text" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaDestino">Ubicación / Frente de Trabajo</label>
+            <input id="metaDestino" type="text" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaFechaIda">Fecha de Inicio</label>
+            <input id="metaFechaIda" type="date" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaFechaRetorno">Fecha Estimada de Término</label>
+            <input id="metaFechaRetorno" type="date" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-base font-bold text-[#1B365D] border-b border-slate-100 pb-2">Responsables y Conformidad</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaRespLogistica">Responsable General / Supervisor</label>
+            <input id="metaRespLogistica" type="text" placeholder="Nombre y apellido" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaRespElec">Especialista Técnico / Ejecutor</label>
+            <input id="metaRespElec" type="text" placeholder="Nombre y apellido" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaRespAdmin">Seguridad / SST</label>
+            <input id="metaRespAdmin" type="text" placeholder="Nombre y apellido" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaRespConta">Aprobador / Área Usuaria</label>
+            <input id="metaRespConta" type="text" placeholder="Nombre y apellido" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="metaNotas">Condiciones, Alcance y Observaciones Generales</label>
+          <textarea id="metaNotas" rows="3" class="meta-input w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]"></textarea>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-rose-800">Restablecer plantilla original</h3>
+          <p class="text-xs text-slate-500">Borra los cambios guardados en este dispositivo y restaura los datos iniciales.</p>
+        </div>
+        <button id="btnOpenReset" type="button" class="px-4 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
+          Restablecer datos
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-lg flex justify-around items-center h-16 px-2" aria-label="Navegación móvil">
+    <button type="button" data-tab="procedimiento" class="mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold">
+      <i data-lucide="list-checks" class="w-5 h-5 mb-0.5"></i>
+      <span>Procedimiento</span>
+    </button>
+    <button type="button" data-tab="checklist" class="mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold">
+      <i data-lucide="check-square" class="w-5 h-5 mb-0.5"></i>
+      <span>Checklist</span>
+    </button>
+    <button type="button" data-tab="fotos" class="mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold">
+      <i data-lucide="camera" class="w-5 h-5 mb-0.5"></i>
+      <span>Fotos</span>
+    </button>
+    <button type="button" data-tab="datos" class="mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold">
+      <i data-lucide="settings-2" class="w-5 h-5 mb-0.5"></i>
+      <span>Datos</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Agregar / Editar Paso -->
+  <div id="modalStep" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#1B365D]">Nuevo Paso del Procedimiento</h3>
+        <button id="btnCloseStepModal" type="button" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formAddStep" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepCode">Código</label>
+            <input id="newStepCode" type="text" required placeholder="PROC-14" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepPhase">Fase</label>
+            <input id="newStepPhase" list="phaseSuggestions" type="text" required placeholder="Ej. Fase 1: Preparación" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <datalist id="phaseSuggestions">
+              <option value="Fase 1: Planificación y Seguridad"></option>
+              <option value="Fase 2: Preparación"></option>
+              <option value="Fase 3: Ejecución"></option>
+              <option value="Fase 4: Control y Cierre"></option>
+            </datalist>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepTitle">Actividad / Paso</label>
+          <input id="newStepTitle" type="text" required placeholder="Ej. Instalar tomacorriente doble en Sala de Reunión" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepDetail">Detalle Técnico</label>
+          <textarea id="newStepDetail" rows="2" required placeholder="Criterios de ejecución o seguridad..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepResp">Responsable</label>
+            <input id="newStepResp" type="text" required placeholder="Ej. Electricista" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newStepPre">Prerrequisito / Ventana</label>
+            <input id="newStepPre" type="text" placeholder="Ej. Fuera de horario" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelStep" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#1B365D] text-white text-sm font-semibold">Guardar Paso</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar Ítem Checklist -->
+  <div id="modalChk" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#1B365D]">Nuevo Ítem de Verificación</h3>
+        <button id="btnCloseChkModal" type="button" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formAddChk" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newChkId">Código</label>
+            <input id="newChkId" type="text" required placeholder="CHK-11" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="newChkCat">Categoría</label>
+            <input id="newChkCat" list="chkSuggestions" type="text" required placeholder="Ej. Seguridad y EPP" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <datalist id="chkSuggestions">
+              <option value="Seguridad y Permisos"></option>
+              <option value="Ejecución Técnica"></option>
+              <option value="Calidad y Entrega"></option>
+            </datalist>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="newChkLabel">Criterio de Verificación</label>
+          <input id="newChkLabel" type="text" required placeholder="Ej. Toma de impresora rotulada y probada" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="newChkEvid">Evidencia / Requisito Mínimo</label>
+          <input id="newChkEvid" type="text" placeholder="Ej. Prueba de impresión correcta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelChk" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-semibold">Agregar Ítem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar Restablecimiento -->
+  <div id="modalReset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-xl">
+      <h3 class="text-base font-bold text-slate-900">¿Restablecer plantilla?</h3>
+      <p class="text-sm text-slate-600">Se perderán los avances, fechas y observaciones editadas en este navegador y volverán los 13 pasos iniciales.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelReset" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancelar</button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold">Sí, restablecer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox Foto -->
+  <div id="modalLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+        <span id="lightboxTitle" class="text-sm font-bold text-slate-800 truncate">Vista previa</span>
+        <button id="btnCloseLightbox" type="button" class="p-1 text-slate-500 hover:text-slate-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="Evidencia fotográfica" class="max-w-full max-h-[75vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg">
+    Guardado
+  </div>
+
+  <script>
+    const STORAGE_KEY = "proc_universal_trabajo_v1";
+
+    const PRESETS = {
+      general: {
+        meta: {
+          titulo: "Procedimiento de Trabajo Estándar",
+          areas: "General / Operativo",
+          origen: "Área Solicitante",
+          destino: "Zona de Trabajo",
+          fechaIda: "",
+          fechaRetorno: "",
+          respLogistica: "",
+          respElec: "",
+          respAdmin: "",
+          respConta: "",
+          notas: "Procedimiento editable para cualquier actividad operativa, mantenimiento, instalación o servicio."
+        },
+        steps: [
+          { id: "g1", code: "PROC-01", phase: "Fase 1: Planificación", title: "Inspección inicial del área y alcance", detail: "Evaluar condiciones del lugar, medir espacios, identificar riesgos y confirmar herramientas/materiales necesarios.", resp: "Supervisor", pre: "Previo al inicio", date: "", status: "Pendiente", obs: "" },
+          { id: "g2", code: "PROC-02", phase: "Fase 1: Planificación", title: "Permisos de trabajo y charla de seguridad", detail: "Gestionar autorizaciones de ingreso, verificar SCTR/EPP completo del personal y delimitar la zona de trabajo.", resp: "SST / Supervisor", pre: "Antes de intervenir", date: "", status: "Pendiente", obs: "" },
+          { id: "g3", code: "PROC-03", phase: "Fase 2: Ejecución", title: "Preparación y protección del entorno", detail: "Aislar o proteger equipos, pisos o mobiliario cercano antes de iniciar las tareas principales.", resp: "Equipo Técnico", pre: "Zona liberada", date: "", status: "Pendiente", obs: "" },
+          { id: "g4", code: "PROC-04", phase: "Fase 2: Ejecución", title: "Ejecución de la actividad principal", detail: "Desarrollar los trabajos según especificaciones técnicas, planos o requerimientos acordados con el área usuaria.", resp: "Especialista", pre: "Materiales en sitio", date: "", status: "Pendiente", obs: "" },
+          { id: "g5", code: "PROC-05", phase: "Fase 3: Control", title: "Pruebas de funcionamiento y calidad", detail: "Verificar operatividad, seguridad y acabados de lo ejecutado junto con el responsable técnico.", resp: "Supervisor / Técnico", pre: "Trabajo concluido", date: "", status: "Pendiente", obs: "" },
+          { id: "g6", code: "PROC-06", phase: "Fase 4: Cierre", title: "Orden, limpieza y entrega conforme", detail: "Retirar residuos y herramientas, dejar el área operativa y registrar la conformidad del solicitante.", resp: "Supervisor / Usuario", pre: "Pruebas aprobadas", date: "", status: "Pendiente", obs: "" }
+        ],
+        checklist: [
+          { id: "gc1", code: "CHK-01", category: "Seguridad y Permisos", label: "Personal cuenta con EPP completo y SCTR vigente", evidence: "Verificación visual y registro de ingreso", status: "Pendiente", verifier: "", notes: "" },
+          { id: "gc2", code: "CHK-02", category: "Seguridad y Permisos", label: "Zona de trabajo señalizada y libre de riesgos", evidence: "Cinta/conos colocados y accesos despejados", status: "Pendiente", verifier: "", notes: "" },
+          { id: "gc3", code: "CHK-03", category: "Ejecución Técnica", label: "Trabajos ejecutados según alcance y especificaciones", evidence: "Inspección en sitio sin observaciones pendientes", status: "Pendiente", verifier: "", notes: "" },
+          { id: "gc4", code: "CHK-04", category: "Calidad y Entrega", label: "Pruebas operativas exitosas y limpieza final realizada", evidence: "Conformidad verbal o firmada del área usuaria", status: "Pendiente", verifier: "", notes: "" }
+        ]
+      },
+      mantenimiento: {
+        meta: {
+          titulo: "Procedimiento de Mantenimiento / Obra Ligera",
+          areas: "Mantenimiento / Infraestructura",
+          origen: "Mantenimiento",
+          destino: "Ambiente a intervenir",
+          fechaIda: "",
+          fechaRetorno: "",
+          respLogistica: "",
+          respElec: "",
+          respAdmin: "",
+          respConta: "",
+          notas: "Aplica para reparaciones, pintura, drywall, cerrajería o adecuaciones menores."
+        },
+        steps: [
+          { id: "m1", code: "PROC-01", phase: "Fase 1: Planificación", title: "Levantamiento de metrados y materiales", detail: "Confirmar medidas, insumos, horarios permitidos para ruidos/polvo y permisos del edificio.", resp: "Supervisor", pre: "Previo a obra", date: "", status: "Pendiente", obs: "" },
+          { id: "m2", code: "PROC-02", phase: "Fase 2: Preparación", title: "Protección de pisos, muebles y equipos", detail: "Cubrir con plástico o cartón corrugado las superficies existentes y sellar accesos contra polvo.", resp: "Operarios", pre: "Área despejada", date: "", status: "Pendiente", obs: "" },
+          { id: "m3", code: "PROC-03", phase: "Fase 3: Ejecución", title: "Ejecución de trabajos de mantenimiento", detail: "Realizar reparaciones, montaje o acabados siguiendo las normas de seguridad aplicables.", resp: "Técnico", pre: "EPP completo", date: "", status: "Pendiente", obs: "" },
+          { id: "m4", code: "PROC-04", phase: "Fase 4: Cierre", title: "Retiro de escombros, limpieza y entrega", detail: "Disponer residuos en bolsas, limpiar profundamente y validar acabados con el solicitante.", resp: "Supervisor", pre: "Obra terminada", date: "", status: "Pendiente", obs: "" }
+        ],
+        checklist: [
+          { id: "mc1", code: "CHK-01", category: "Seguridad", label: "Permiso de trabajo y EPP (casco, lentes, mascarilla) verificados", evidence: "Check de ingreso", status: "Pendiente", verifier: "", notes: "" },
+          { id: "mc2", code: "CHK-02", category: "Calidad", label: "Acabados limpios y sin daños en áreas colindantes", evidence: "Inspección visual", status: "Pendiente", verifier: "", notes: "" },
+          { id: "mc3", code: "CHK-03", category: "Cierre", label: "Residuos retirados y zona entregada limpia", evidence: "Conformidad de entrega", status: "Pendiente", verifier: "", notes: "" }
+        ]
+      },
+      electrico: {
+        meta: {
+          titulo: "Procedimiento de Instalación Eléctrica / TI",
+          areas: "Electricidad y Redes",
+          origen: "TI / Mantenimiento",
+          destino: "Tablero / Puntos de trabajo",
+          fechaIda: "",
+          fechaRetorno: "",
+          respLogistica: "",
+          respElec: "",
+          respAdmin: "",
+          respConta: "",
+          notas: "Trabajo con energía eléctrica: obligatorio bloqueo/etiquetado y prueba de puesta a tierra."
+        },
+        steps: [
+          { id: "e1", code: "PROC-01", phase: "Fase 1: Seguridad", title: "Identificación de circuito y bloqueo (LOTO)", detail: "Ubicar interruptor termomagnético en tablero, desenergizar, bloquear y verificar ausencia de tensión.", resp: "Electricista", pre: "Antes de intervenir", date: "", status: "Pendiente", obs: "" },
+          { id: "e2", code: "PROC-02", phase: "Fase 2: Instalación", title: "Tendido de cableado, canaletas y tomas", detail: "Instalar conductores normalizados, canaletas y tomacorrientes o puntos de red respetando código de colores.", resp: "Electricista / TI", pre: "Circuito sin tensión", date: "", status: "Pendiente", obs: "" },
+          { id: "e3", code: "PROC-03", phase: "Fase 3: Pruebas", title: "Medición de voltaje, tierra y continuidad", detail: "Energizar circuito y comprobar tensión nominal, polaridad, puesta a tierra y enlace de red.", resp: "Electricista / TI", pre: "Instalación cerrada", date: "", status: "Pendiente", obs: "" },
+          { id: "e4", code: "PROC-04", phase: "Fase 4: Cierre", title: "Rotulado de tablero/tomas y entrega", detail: "Etiquetar circuitos en tablero y cada punto instalado; entregar operativo al usuario.", resp: "Supervisor", pre: "Pruebas OK", date: "", status: "Pendiente", obs: "" }
+        ],
+        checklist: [
+          { id: "ec1", code: "CHK-01", category: "Seguridad Eléctrica", label: "Desenergización y bloqueo verificados antes de intervenir", evidence: "Prueba con multímetro = 0 V", status: "Pendiente", verifier: "", notes: "" },
+          { id: "ec2", code: "CHK-02", category: "Pruebas", label: "Voltaje, polaridad y puesta a tierra dentro de rango", evidence: "Medición final registrada", status: "Pendiente", verifier: "", notes: "" },
+          { id: "ec3", code: "CHK-03", category: "Cierre", label: "Tomas y tablero rotulados correctamente", evidence: "Etiquetado legible", status: "Pendiente", verifier: "", notes: "" }
+        ]
+      },
+      blanco: {
+        meta: {
+          titulo: "Nuevo Procedimiento de Trabajo",
+          areas: "",
+          origen: "",
+          destino: "",
+          fechaIda: "",
+          fechaRetorno: "",
+          respLogistica: "",
+          respElec: "",
+          respAdmin: "",
+          respConta: "",
+          notas: ""
+        },
+        steps: [
+          { id: "b1", code: "PROC-01", phase: "Fase 1: Inicio", title: "Primer paso del procedimiento", detail: "Describe aquí qué se debe hacer, cómo y con qué criterio de seguridad o calidad.", resp: "Responsable", pre: "", date: "", status: "Pendiente", obs: "" }
+        ],
+        checklist: [
+          { id: "bc1", code: "CHK-01", category: "General", label: "Primer punto de verificación", evidence: "Evidencia o requisito mínimo", status: "Pendiente", verifier: "", notes: "" }
+        ]
+      },
+      traslado: {
+      meta: {
+        titulo: "Traslado Temporal de Muebles y Tomacorrientes",
+        areas: "Administración y Contabilidad",
+        origen: "Piso 2",
+        destino: "Piso 6 (Sala de Reunión y Área Complementaria)",
+        fechaIda: "",
+        fechaRetorno: "",
+        respLogistica: "",
+        respElec: "",
+        respAdmin: "",
+        respConta: "",
+        notas: "Traslado momentáneo y reversible. Sin obra civil. Registrar estado inicial del Piso 6 para restitución al retornar al Piso 2."
+      },
+      steps: [
+        { id: "s1", code: "PROC-01", phase: "Fase 1: Planificación", title: "Relevamiento en Sala de Reunión y Área 2 (Piso 6)", detail: "Medir ambos ambientes en Piso 6, definir ubicación temporal de escritorios/archiveros y contar tomacorrientes existentes.", resp: "Encargado / Electricista", pre: "Previo a trabajos", date: "", status: "Pendiente", obs: "" },
+        { id: "s2", code: "PROC-02", phase: "Fase 1: Planificación", title: "Registro inicial y despeje de mobiliario del Piso 6", detail: "Tomar fotos del estado actual de la Sala de Reunión y área asignada; retirar o resguardar sus muebles actuales.", resp: "Logística", pre: "Antes de recibir muebles", date: "", status: "Pendiente", obs: "" },
+        { id: "s3", code: "PROC-03", phase: "Fase 1: Planificación", title: "Permisos del edificio y ventana de traslado", detail: "Gestionar autorización de ingreso y uso de montacargas; fijar traslado fuera de horario laboral sin afectar cierres contables.", resp: "Encargado / Admin.", pre: "Cronograma acordado", date: "", status: "Pendiente", obs: "" },
+        { id: "s4", code: "PROC-04", phase: "Fase 2: Tomacorrientes", title: "Instalación de tomacorrientes temporales/reversibles", detail: "Habilitar puntos adicionales mediante canaleta adosada o extensiones de uso rudo certificadas con puesta a tierra.", resp: "Electricista", pre: "Distribución definida", date: "", status: "Pendiente", obs: "" },
+        { id: "s5", code: "PROC-05", phase: "Fase 2: Tomacorrientes", title: "Verificación de carga, disyuntores y UPS", detail: "Comprobar balance de carga en tablero del Piso 6, probar voltaje/tierra y conectar UPS para equipos de Contabilidad.", resp: "Electricista / TI", pre: "Tomas instaladas", date: "", status: "Pendiente", obs: "" },
+        { id: "s6", code: "PROC-06", phase: "Fase 2: Tomacorrientes", title: "Validación de red (Ethernet / Wi-Fi) en Piso 6", detail: "Verificar puntos de red activos en Sala de Reunión y Área 2, o confirmar estabilidad de Wi-Fi corporativo.", resp: "TI / Sistemas", pre: "Antes de conectar PCs", date: "", status: "Pendiente", obs: "" },
+        { id: "s7", code: "PROC-07", phase: "Fase 3: Traslado", title: "Backup preventivo y rotulado de muebles/equipos", detail: "Respaldar información contable 24 h antes y rotular muebles/cajas por área y ambiente destino en Piso 6.", resp: "TI / Áreas", pre: "24 h antes del traslado", date: "", status: "Pendiente", obs: "" },
+        { id: "s8", code: "PROC-08", phase: "Fase 3: Traslado", title: "Traslado de muebles desde Piso 2 a Piso 6", detail: "Mover escritorios, sillas y archiveros con llave por montacargas protegiendo pisos, esquinas y puertas del Piso 6.", resp: "Logística", pre: "Fuera de horario laboral", date: "", status: "Pendiente", obs: "" },
+        { id: "s9", code: "PROC-09", phase: "Fase 3: Traslado", title: "Traslado de archivo contable y equipos de cómputo", detail: "Mover cajas de archivo contable cerradas bajo supervisión y trasladar PCs, monitores e impresoras embalados.", resp: "Logística / Áreas", pre: "Muebles ubicados", date: "", status: "Pendiente", obs: "" },
+        { id: "s10", code: "PROC-10", phase: "Fase 3: Traslado", title: "Acomodo de mobiliario y vías de evacuación libres", detail: "Ubicar muebles junto a los tomacorrientes habilitados manteniendo pasillos libres (mínimo 90 cm) y puertas despejadas.", resp: "Encargado / Logística", pre: "En Piso 6", date: "", status: "Pendiente", obs: "" },
+        { id: "s11", code: "PROC-11", phase: "Fase 4: Cierre", title: "Conexión eléctrica y ordenamiento de cables", detail: "Conectar PCs, monitores e impresoras a tomacorrientes/UPS; fijar cables con cintillos o canaletas para evitar tropiezos.", resp: "TI / Electricista", pre: "Equipos en sitio", date: "", status: "Pendiente", obs: "" },
+        { id: "s12", code: "PROC-12", phase: "Fase 4: Cierre", title: "Pruebas operativas (energía, ERP e impresión)", detail: "Validar con Administración y Contabilidad el suministro continuo, acceso al sistema contable/ERP e impresoras.", resp: "TI / Áreas", pre: "Previo a jornada", date: "", status: "Pendiente", obs: "" },
+        { id: "s13", code: "PROC-13", phase: "Fase 4: Cierre", title: "Limpieza básica y acta de entrega temporal", detail: "Retirar embalajes, limpiar ambos ambientes y firmar conformidad temporal con compromiso de restitución al Piso 2.", resp: "Encargado / Jefaturas", pre: "Pruebas aprobadas", date: "", status: "Pendiente", obs: "" }
+      ],
+      checklist: [
+        { id: "c1", code: "CHK-01", category: "Tomacorrientes y Red", label: "Tomacorrientes instalados con puesta a tierra y voltaje verificado", evidence: "Prueba con multímetro/tester en Sala de Reunión y Área 2", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c2", code: "CHK-02", category: "Tomacorrientes y Red", label: "Sin sobrecarga de regletas ni cables sueltos en zonas de paso", evidence: "Cables ordenados con cintillos/canaleta y equipos críticos en UPS", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c3", code: "CHK-03", category: "Tomacorrientes y Red", label: "Conectividad de red (cable o Wi-Fi), ERP e impresoras operativos", evidence: "Prueba de inicio de sesión y de impresión desde ambas áreas", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c4", code: "CHK-04", category: "Mobiliario y Seguridad", label: "Muebles originales del Piso 6 inventariados y resguardados", evidence: "Registro fotográfico previo y ubicación temporal definida", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c5", code: "CHK-05", category: "Mobiliario y Seguridad", label: "Escritorios, sillas y archiveros ubicados sin dañar pisos ni muros", evidence: "Inspección visual de acabados en ambos ambientes", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c6", code: "CHK-06", category: "Mobiliario y Seguridad", label: "Archiveros con llave asegurados y documentación contable completa", evidence: "Confirmación de jefatura de Contabilidad y Administración", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c7", code: "CHK-07", category: "Mobiliario y Seguridad", label: "Rutas de evacuación y puertas de ambos ambientes despejadas", evidence: "Pasillos libres (mínimo 90 cm) y extintor accesible", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c8", code: "CHK-08", category: "Traslado y Restitución", label: "Permiso del edificio y reserva de montacargas cumplidos", evidence: "Traslado ejecutado sin incidentes en áreas comunes", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c9", code: "CHK-09", category: "Traslado y Restitución", label: "Retiro de cajas/embalajes y limpieza básica en Piso 2 y Piso 6", evidence: "Ambientes ordenados y listos para operar", status: "Pendiente", verifier: "", notes: "" },
+        { id: "c10", code: "CHK-10", category: "Traslado y Restitución", label: "Acta de conformidad temporal firmada (con nota de reversibilidad)", evidence: "Firma de Encargado, TI, Administración y Contabilidad", status: "Pendiente", verifier: "", notes: "" }
+      ]
+      }
+    };
+
+    const DEFAULT_STATE = PRESETS.general;
+
+    let state = loadState();
+    if (!Array.isArray(state.photos)) state.photos = [];
+    let activeTab = "procedimiento";
+    let activePhaseFilter = "Todas";
+    let activeChkFilter = "Todas";
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.steps) && Array.isArray(parsed.checklist)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case "Completado":
+        case "Cumple":
+          return "bg-emerald-100 text-emerald-800 border-emerald-300";
+        case "En Progreso":
+          return "bg-sky-100 text-sky-800 border-sky-300";
+        case "Bloqueado":
+        case "No Cumple":
+          return "bg-rose-100 text-rose-800 border-rose-300";
+        case "N/A":
+          return "bg-slate-200 text-slate-700 border-slate-300";
+        default:
+          return "bg-amber-100 text-amber-800 border-amber-300";
+      }
+    }
+
+    function updateKPIs() {
+      const totalSteps = state.steps.length;
+      const doneSteps = state.steps.filter(s => s.status === "Completado").length;
+      const totalChk = state.checklist.length;
+      const doneChk = state.checklist.filter(c => c.status === "Cumple").length;
+      const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+
+      document.getElementById("kpiSteps").textContent = `${doneSteps} / ${totalSteps}`;
+      document.getElementById("kpiChecklist").textContent = `${doneChk} / ${totalChk}`;
+      document.getElementById("kpiPercent").textContent = `${pct}%`;
+      document.getElementById("headerProgressBadge").textContent = `${pct}% avance`;
+      document.getElementById("topProgressBar").style.width = `${pct}%`;
+      document.getElementById("desktopStatsText").textContent = `${doneSteps} de ${totalSteps} pasos completados`;
+      document.getElementById("headerTitle").textContent = state.meta.titulo || "Procedimiento de Trabajo";
+      document.getElementById("headerTypeBadge").textContent = state.meta.areas || "Todo tipo de trabajo";
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ["procedimiento", "checklist", "fotos", "datos"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? "tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-[#1B365D] text-white transition"
+          : "tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition";
+      });
+
+      document.querySelectorAll(".mob-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? "mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-bold text-[#1B365D]"
+          : "mob-tab-btn flex flex-col items-center justify-center flex-1 py-1 text-xs font-medium text-slate-400";
+      });
+    }
+
+    function renderPhaseFilters() {
+      const phases = ["Todas", ...new Set(state.steps.map(s => s.phase))];
+      const bar = document.getElementById("phaseFilterBar");
+      bar.innerHTML = phases.map(p => {
+        const active = p === activePhaseFilter;
+        const shortLabel = p === "Todas" ? "Todas" : p.split(":")[0];
+        return `<button type="button" data-phase="${escapeHtml(p)}" class="phase-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+          active ? "bg-[#1B365D] text-white border-[#1B365D]" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"
+        }">${escapeHtml(shortLabel)}</button>`;
+      }).join("");
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAttachPhotos(files, refType, refId, refCode, refTitle) {
+      if (!files || !files.length) return;
+      if (!Array.isArray(state.photos)) state.photos = [];
+      let added = 0;
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImageFile(f);
+          state.photos.push({
+            id: "ph_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            refType,
+            refId,
+            refCode,
+            caption: refTitle || "Evidencia en sitio",
+            timestamp: new Date().toLocaleString("es-PE", { dateStyle: "short", timeStyle: "short" }),
+            dataUrl
+          });
+          added++;
+        } catch (err) {}
+      }
+      if (added > 0) {
+        saveState();
+        renderSteps();
+        renderChecklist();
+        renderPhotosGallery();
+        showToast(`${added} foto(s) agregada(s)`);
+      }
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title || "Registro fotográfico";
+      toggleModal("modalLightbox", true);
+    }
+
+    function renderThumbStrip(refType, refId) {
+      const list = (state.photos || []).filter(ph => ph.refType === refType && ph.refId === refId);
+      if (!list.length) return "";
+      return `<div class="flex flex-wrap gap-2 pt-1">
+        ${list.map(ph => `
+          <div class="relative group w-16 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" data-view-photo="${escapeHtml(ph.id)}" class="w-full h-full object-cover cursor-pointer" />
+            <button type="button" data-delete-photo="${escapeHtml(ph.id)}" class="no-print absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-slate-900/75 text-white text-[10px] flex items-center justify-center">×</button>
+          </div>
+        `).join("")}
+      </div>`;
+    }
+
+    function renderPhotosGallery() {
+      const container = document.getElementById("photosGallery");
+      if (!container) return;
+      const list = state.photos || [];
+      if (!list.length) {
+        container.innerHTML = `<div class="sm:col-span-2 bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-dashed border-slate-300">Aún no hay fotos registradas. Toca <strong>Tomar / Subir Foto</strong> o usa el botón de cámara en cualquier paso o checklist.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(ph => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col" data-photo-card="${escapeHtml(ph.id)}">
+          <div class="relative h-48 bg-slate-100">
+            <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" data-view-photo="${escapeHtml(ph.id)}" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[11px] font-bold">${escapeHtml(ph.refCode)}</span>
+            <button type="button" data-delete-photo="${escapeHtml(ph.id)}" class="no-print absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
+          </div>
+          <div class="p-3 space-y-1.5">
+            <input type="text" data-photo-caption="${escapeHtml(ph.id)}" value="${escapeHtml(ph.caption)}" placeholder="Descripción de la foto..." class="w-full text-xs sm:text-sm font-semibold text-slate-800 border-b border-slate-200 focus:border-[#1B365D] focus:outline-none pb-1" />
+            <p class="text-[11px] text-slate-400">Capturada: ${escapeHtml(ph.timestamp)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSteps() {
+      renderPhaseFilters();
+      const container = document.getElementById("stepsList");
+      const filtered = activePhaseFilter === "Todas"
+        ? state.steps
+        : state.steps.filter(s => s.phase === activePhaseFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">No hay pasos en esta fase.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(step => `
+        <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3" data-step-id="${escapeHtml(step.id)}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-[#1B365D] text-xs font-bold">${escapeHtml(step.code)}</span>
+              <input type="text" data-step-field="phase" value="${escapeHtml(step.phase)}" class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-[11px] font-semibold border border-transparent focus:border-teal-400 focus:bg-white focus:outline-none w-44" />
+            </div>
+            <button type="button" data-delete-step="${escapeHtml(step.id)}" title="Eliminar paso" class="p-1 text-slate-400 hover:text-rose-600 transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <input
+              type="text"
+              data-step-field="title"
+              value="${escapeHtml(step.title)}"
+              class="w-full font-bold text-sm sm:text-base text-slate-900 bg-transparent border-b border-transparent focus:border-slate-300 focus:outline-none pb-0.5"
+            />
+            <textarea
+              rows="2"
+              data-step-field="detail"
+              class="w-full text-xs sm:text-sm text-slate-600 bg-slate-50/70 rounded-lg p-2 border border-slate-200 focus:bg-white focus:border-[#1B365D] focus:outline-none"
+            >${escapeHtml(step.detail)}</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Responsable</label>
+              <input type="text" data-step-field="resp" value="${escapeHtml(step.resp)}" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-medium" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fecha Programada</label>
+              <input type="date" data-step-field="date" value="${escapeHtml(step.date)}" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-medium" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Estado</label>
+              <select data-step-field="status" class="w-full rounded-xl border px-2.5 py-2 text-xs font-bold ${getStatusBadgeClass(step.status)}">
+                ${["Pendiente", "En Progreso", "Completado", "Bloqueado"].map(st => `<option value="${st}" ${step.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              data-step-field="obs"
+              value="${escapeHtml(step.obs)}"
+              placeholder="Agregar observación o detalle de campo..."
+              class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:border-[#1B365D] focus:outline-none"
+            />
+            <label class="no-print shrink-0 cursor-pointer inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">
+              <i data-lucide="camera" class="w-4 h-4 text-teal-700"></i>
+              <span>Foto</span>
+              <input type="file" accept="image/*" capture="environment" multiple data-attach-step="${escapeHtml(step.id)}" class="hidden" />
+            </label>
+          </div>
+          ${renderThumbStrip("step", step.id)}
+        </article>
+      `).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderChkFilters() {
+      const cats = ["Todas", ...new Set(state.checklist.map(c => c.category))];
+      const bar = document.getElementById("chkFilterBar");
+      bar.innerHTML = cats.map(c => {
+        const active = c === activeChkFilter;
+        return `<button type="button" data-chk-cat="${escapeHtml(c)}" class="chk-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+          active ? "bg-teal-700 text-white border-teal-700" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"
+        }">${escapeHtml(c)}</button>`;
+      }).join("");
+    }
+
+    function renderChecklist() {
+      renderChkFilters();
+      const container = document.getElementById("checklistList");
+      const filtered = activeChkFilter === "Todas"
+        ? state.checklist
+        : state.checklist.filter(c => c.category === activeChkFilter);
+
+      container.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3" data-chk-id="${escapeHtml(item.id)}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-[#1B365D] text-xs font-bold">${escapeHtml(item.code)}</span>
+              <input type="text" data-chk-field="category" value="${escapeHtml(item.category)}" class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-[11px] font-semibold border border-transparent focus:border-teal-400 focus:bg-white focus:outline-none w-44" />
+            </div>
+            <button type="button" data-delete-chk="${escapeHtml(item.id)}" title="Eliminar ítem" class="p-1 text-slate-400 hover:text-rose-600 transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div>
+            <input type="text" data-chk-field="label" value="${escapeHtml(item.label)}" class="w-full font-bold text-sm text-slate-900 bg-transparent border-b border-transparent focus:border-slate-300 focus:outline-none" />
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.evidence)}</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            ${["Pendiente", "Cumple", "No Cumple", "N/A"].map(st => {
+              const isSel = item.status === st;
+              const activeCls = isSel ? getStatusBadgeClass(st) + " ring-2 ring-offset-1 ring-slate-400" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+              return `<button type="button" data-chk-status="${st}" class="py-2 px-1 rounded-xl border text-[11px] font-bold transition ${activeCls}">${st}</button>`;
+            }).join("")}
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input type="text" data-chk-field="verifier" value="${escapeHtml(item.verifier)}" placeholder="Verificado por..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none" />
+            <input type="text" data-chk-field="notes" value="${escapeHtml(item.notes)}" placeholder="Comentarios / Fecha..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none" />
+            <label class="no-print shrink-0 cursor-pointer inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">
+              <i data-lucide="camera" class="w-4 h-4 text-teal-700"></i>
+              <span>Foto</span>
+              <input type="file" accept="image/*" capture="environment" multiple data-attach-chk="${escapeHtml(item.id)}" class="hidden" />
+            </label>
+          </div>
+          ${renderThumbStrip("chk", item.id)}
+        </article>
+      `).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderMeta() {
+      const m = state.meta;
+      document.getElementById("metaTitulo").value = m.titulo || "";
+      document.getElementById("metaAreas").value = m.areas || "";
+      document.getElementById("metaOrigen").value = m.origen || "";
+      document.getElementById("metaDestino").value = m.destino || "";
+      document.getElementById("metaFechaIda").value = m.fechaIda || "";
+      document.getElementById("metaFechaRetorno").value = m.fechaRetorno || "";
+      document.getElementById("metaRespLogistica").value = m.respLogistica || "";
+      document.getElementById("metaRespElec").value = m.respElec || "";
+      document.getElementById("metaRespAdmin").value = m.respAdmin || "";
+      document.getElementById("metaRespConta").value = m.respConta || "";
+      document.getElementById("metaNotas").value = m.notas || "";
+    }
+
+    function exportToExcel() {
+      if (!window.XLSX) {
+        showToast("Error: librería Excel no disponible.");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+      const m = state.meta;
+      const totalSteps = state.steps.length;
+      const doneSteps = state.steps.filter(s => s.status === "Completado").length;
+      const totalChk = state.checklist.length;
+      const doneChk = state.checklist.filter(c => c.status === "Cumple").length;
+      const pct = totalSteps > 0 ? `${Math.round((doneSteps / totalSteps) * 100)}%` : "0%";
+
+      // Sheet 1: Resumen
+      const resumenData = [
+        ["PROCEDIMIENTO DE TRASLADO TEMPORAL — RESUMEN EJECUTIVO"],
+        [],
+        ["Campo", "Detalle"],
+        ["Procedimiento", m.titulo],
+        ["Áreas", m.areas],
+        ["Origen", m.origen],
+        ["Destino Temporal", m.destino],
+        ["Fecha Traslado", m.fechaIda || "Por definir"],
+        ["Fecha Estimada Retorno", m.fechaRetorno || "Por definir"],
+        ["Encargado Logística", m.respLogistica || "Por asignar"],
+        ["Electricista / TI", m.respElec || "Por asignar"],
+        ["Jefatura Administración", m.respAdmin || "Por asignar"],
+        ["Jefatura Contabilidad", m.respConta || "Por asignar"],
+        ["Notas de Restitución", m.notas],
+        [],
+        ["Indicador", "Valor"],
+        ["Total Actividades", totalSteps],
+        ["Actividades Completadas", doneSteps],
+        ["% Avance General", pct],
+        ["Checklist Cumplidos", `${doneChk} de ${totalChk}`]
+      ];
+      const wsResumen = XLSX.utils.aoa_to_sheet(resumenData);
+      wsResumen["!cols"] = [{ wch: 28 }, { wch: 62 }];
+      XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen");
+
+      const photos = state.photos || [];
+      const countPhotos = (refType, refId) => photos.filter(ph => ph.refType === refType && ph.refId === refId).length;
+
+      // Sheet 2: Procedimiento
+      const procRows = [
+        ["Código", "Fase", "Actividad / Paso", "Detalle Técnico", "Responsable", "Prerrequisito", "Fecha Programada", "Estado", "Observaciones", "Fotos Adjuntas"],
+        ...state.steps.map(s => [s.code, s.phase, s.title, s.detail, s.resp, s.pre, s.date, s.status, s.obs, countPhotos("step", s.id)])
+      ];
+      const wsProc = XLSX.utils.aoa_to_sheet(procRows);
+      wsProc["!cols"] = [
+        { wch: 11 }, { wch: 22 }, { wch: 34 }, { wch: 48 },
+        { wch: 22 }, { wch: 20 }, { wch: 16 }, { wch: 14 }, { wch: 28 }, { wch: 14 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsProc, "Procedimiento");
+
+      // Sheet 3: Checklist_Entrega
+      const chkRows = [
+        ["ID", "Categoría", "Criterio de Verificación", "Evidencia / Requisito", "Cumplimiento", "Verificado Por", "Comentarios / Fecha", "Fotos Adjuntas"],
+        ...state.checklist.map(c => [c.code, c.category, c.label, c.evidence, c.status, c.verifier, c.notes, countPhotos("chk", c.id)])
+      ];
+      const wsChk = XLSX.utils.aoa_to_sheet(chkRows);
+      wsChk["!cols"] = [
+        { wch: 10 }, { wch: 24 }, { wch: 42 }, { wch: 42 },
+        { wch: 15 }, { wch: 22 }, { wch: 28 }, { wch: 14 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsChk, "Checklist_Entrega");
+
+      // Sheet 4: Registro_Fotografico
+      const photoRows = [
+        ["N°", "Referencia", "Descripción / Pie de Foto", "Fecha y Hora de Captura"],
+        ...photos.map((ph, idx) => [idx + 1, ph.refCode, ph.caption, ph.timestamp])
+      ];
+      const wsPhotos = XLSX.utils.aoa_to_sheet(photoRows);
+      wsPhotos["!cols"] = [{ wch: 8 }, { wch: 16 }, { wch: 52 }, { wch: 24 }];
+      XLSX.utils.book_append_sheet(wb, wsPhotos, "Registro_Fotografico");
+
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const slug = (m.titulo || "procedimiento").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 35) || "procedimiento";
+      XLSX.writeFile(wb, `${slug}_${dateTag}.xlsx`);
+      showToast("Excel (.xlsx) exportado correctamente");
+    }
+
+    // ── Event Listeners ──
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("phaseFilterBar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-phase]");
+      if (!btn) return;
+      activePhaseFilter = btn.dataset.phase;
+      renderSteps();
+    });
+
+    document.getElementById("chkFilterBar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-chk-cat]");
+      if (!btn) return;
+      activeChkFilter = btn.dataset.chkCat;
+      renderChecklist();
+    });
+
+    document.getElementById("stepsList").addEventListener("input", e => {
+      const card = e.target.closest("[data-step-id]");
+      const field = e.target.dataset.stepField;
+      if (!card || !field) return;
+      const step = state.steps.find(s => s.id === card.dataset.stepId);
+      if (!step) return;
+      step[field] = e.target.value;
+      saveState();
+      if (field === "status") {
+        e.target.className = `w-full rounded-xl border px-2.5 py-2 text-xs font-bold ${getStatusBadgeClass(step.status)}`;
+        updateKPIs();
+      }
+    });
+
+    document.getElementById("stepsList").addEventListener("click", e => {
+      const delBtn = e.target.closest("[data-delete-step]");
+      if (!delBtn) return;
+      const id = delBtn.dataset.deleteStep;
+      state.steps = state.steps.filter(s => s.id !== id);
+      saveState();
+      renderSteps();
+      updateKPIs();
+      showToast("Paso eliminado");
+    });
+
+    document.getElementById("checklistList").addEventListener("click", e => {
+      const card = e.target.closest("[data-chk-id]");
+      if (!card) return;
+      const item = state.checklist.find(c => c.id === card.dataset.chkId);
+      if (!item) return;
+
+      const statusBtn = e.target.closest("[data-chk-status]");
+      if (statusBtn) {
+        item.status = statusBtn.dataset.chkStatus;
+        saveState();
+        renderChecklist();
+        updateKPIs();
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-chk]");
+      if (delBtn) {
+        state.checklist = state.checklist.filter(c => c.id !== item.id);
+        saveState();
+        renderChecklist();
+        updateKPIs();
+        showToast("Ítem eliminado");
+      }
+    });
+
+    document.getElementById("checklistList").addEventListener("input", e => {
+      const card = e.target.closest("[data-chk-id]");
+      const field = e.target.dataset.chkField;
+      if (!card || !field) return;
+      const item = state.checklist.find(c => c.id === card.dataset.chkId);
+      if (!item) return;
+      item[field] = e.target.value;
+      saveState();
+    });
+
+    document.querySelectorAll(".meta-input").forEach(inp => {
+      inp.addEventListener("input", () => {
+        state.meta = {
+          titulo: document.getElementById("metaTitulo").value,
+          areas: document.getElementById("metaAreas").value,
+          origen: document.getElementById("metaOrigen").value,
+          destino: document.getElementById("metaDestino").value,
+          fechaIda: document.getElementById("metaFechaIda").value,
+          fechaRetorno: document.getElementById("metaFechaRetorno").value,
+          respLogistica: document.getElementById("metaRespLogistica").value,
+          respElec: document.getElementById("metaRespElec").value,
+          respAdmin: document.getElementById("metaRespAdmin").value,
+          respConta: document.getElementById("metaRespConta").value,
+          notas: document.getElementById("metaNotas").value
+        };
+        saveState();
+        updateKPIs();
+      });
+    });
+
+    // Modals
+    function toggleModal(id, show) {
+      const m = document.getElementById(id);
+      m.classList.toggle("hidden", !show);
+      m.classList.toggle("flex", show);
+    }
+
+    document.getElementById("btnOpenAddStep").addEventListener("click", () => {
+      document.getElementById("newStepCode").value = `PROC-${String(state.steps.length + 1).padStart(2, "0")}`;
+      toggleModal("modalStep", true);
+    });
+    document.getElementById("btnCloseStepModal").addEventListener("click", () => toggleModal("modalStep", false));
+    document.getElementById("btnCancelStep").addEventListener("click", () => toggleModal("modalStep", false));
+
+    document.getElementById("formAddStep").addEventListener("submit", e => {
+      e.preventDefault();
+      state.steps.push({
+        id: "s_" + Date.now(),
+        code: document.getElementById("newStepCode").value.trim(),
+        phase: document.getElementById("newStepPhase").value,
+        title: document.getElementById("newStepTitle").value.trim(),
+        detail: document.getElementById("newStepDetail").value.trim(),
+        resp: document.getElementById("newStepResp").value.trim(),
+        pre: document.getElementById("newStepPre").value.trim(),
+        date: "",
+        status: "Pendiente",
+        obs: ""
+      });
+      saveState();
+      e.target.reset();
+      toggleModal("modalStep", false);
+      renderSteps();
+      updateKPIs();
+      showToast("Paso agregado");
+    });
+
+    document.getElementById("btnOpenAddChk").addEventListener("click", () => {
+      document.getElementById("newChkId").value = `CHK-${String(state.checklist.length + 1).padStart(2, "0")}`;
+      toggleModal("modalChk", true);
+    });
+    document.getElementById("btnCloseChkModal").addEventListener("click", () => toggleModal("modalChk", false));
+    document.getElementById("btnCancelChk").addEventListener("click", () => toggleModal("modalChk", false));
+
+    document.getElementById("formAddChk").addEventListener("submit", e => {
+      e.preventDefault();
+      state.checklist.push({
+        id: "c_" + Date.now(),
+        code: document.getElementById("newChkId").value.trim(),
+        category: document.getElementById("newChkCat").value,
+        label: document.getElementById("newChkLabel").value.trim(),
+        evidence: document.getElementById("newChkEvid").value.trim() || "Verificación en sitio",
+        status: "Pendiente",
+        verifier: "",
+        notes: ""
+      });
+      saveState();
+      e.target.reset();
+      toggleModal("modalChk", false);
+      renderChecklist();
+      updateKPIs();
+      showToast("Ítem agregado al checklist");
+    });
+
+    document.getElementById("btnOpenReset").addEventListener("click", () => toggleModal("modalReset", true));
+    document.getElementById("btnCancelReset").addEventListener("click", () => toggleModal("modalReset", false));
+    document.getElementById("btnConfirmReset").addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      toggleModal("modalReset", false);
+      renderMeta();
+      renderSteps();
+      renderChecklist();
+      updateKPIs();
+      showToast("Plantilla restablecida");
+    });
+
+    document.getElementById("btnApplyPreset").addEventListener("click", () => {
+      const key = document.getElementById("presetSelect").value;
+      const preset = PRESETS[key] || PRESETS.general;
+      state = JSON.parse(JSON.stringify(preset));
+      activePhaseFilter = "Todas";
+      activeChkFilter = "Todas";
+      saveState();
+      renderMeta();
+      renderSteps();
+      renderChecklist();
+      updateKPIs();
+      showToast("Plantilla cargada correctamente");
+    });
+
+    document.getElementById("btnExportExcel").addEventListener("click", exportToExcel);
+
+    document.getElementById("stepsList").addEventListener("change", e => {
+      const inp = e.target.closest("[data-attach-step]");
+      if (!inp) return;
+      const step = state.steps.find(s => s.id === inp.dataset.attachStep);
+      if (step) handleAttachPhotos(inp.files, "step", step.id, step.code, step.title);
+      inp.value = "";
+    });
+
+    document.getElementById("checklistList").addEventListener("change", e => {
+      const inp = e.target.closest("[data-attach-chk]");
+      if (!inp) return;
+      const item = state.checklist.find(c => c.id === inp.dataset.attachChk);
+      if (item) handleAttachPhotos(inp.files, "chk", item.id, item.code, item.label);
+      inp.value = "";
+    });
+
+    document.getElementById("inputGeneralPhoto").addEventListener("change", e => {
+      handleAttachPhotos(e.target.files, "general", "site", "General", "Registro fotográfico general");
+      e.target.value = "";
+    });
+
+    document.getElementById("photosGallery").addEventListener("input", e => {
+      const inp = e.target.closest("[data-photo-caption]");
+      if (!inp) return;
+      const ph = (state.photos || []).find(x => x.id === inp.dataset.photoCaption);
+      if (ph) { ph.caption = inp.value; saveState(); }
+    });
+
+    document.body.addEventListener("click", e => {
+      const viewImg = e.target.closest("[data-view-photo]");
+      if (viewImg) {
+        const ph = (state.photos || []).find(x => x.id === viewImg.dataset.viewPhoto);
+        if (ph) openLightbox(ph.dataUrl, `${ph.refCode} — ${ph.caption}`);
+        return;
+      }
+      const delPh = e.target.closest("[data-delete-photo]");
+      if (delPh) {
+        state.photos = (state.photos || []).filter(x => x.id !== delPh.dataset.deletePhoto);
+        saveState();
+        renderSteps();
+        renderChecklist();
+        renderPhotosGallery();
+        showToast("Foto eliminada");
+      }
+    });
+
+    document.getElementById("btnCloseLightbox").addEventListener("click", () => toggleModal("modalLightbox", false));
+    document.getElementById("modalLightbox").addEventListener("click", e => {
+      if (e.target.id === "modalLightbox") toggleModal("modalLightbox", false);
+    });
+    document.getElementById("btnPrintPhotos").addEventListener("click", () => window.print());
+
+    // Init
+    switchTab("procedimiento");
+    renderMeta();
+    renderSteps();
+    renderChecklist();
+    renderPhotosGallery();
+    updateKPIs();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
